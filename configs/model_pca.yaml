@@ -6,16 +6,19 @@ policy:
   dropout: 0.05
   layernorm: true
 action:
-  amax: 5.0
+  amax: 2.0
+  deadzone: 0.02
+  resid_max: 1.0
 training:
   alpha: 0.05
-  lambda_var: 0.1
-  lambda_tc: 0.0005
-  batch_paths: 16
+  lambda_var: 0.0
+  lambda_tc: 0.001
+  lambda_resid: 0.001
+  batch_paths: 64
   steps_per_episode: 60
   episodes_per_epoch: 64
-  epochs: 4
-  lr: 3e-4
+  epochs: 20
+  lr: 1e-4
   val_episodes: 64
 option:
   tenor_days: 63

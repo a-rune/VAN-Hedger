@@ -34,13 +34,13 @@ def main():
     Path("artifacts").mkdir(exist_ok=True, parents=True)
     pca.save("artifacts/pca.npz")
     input_dim = modelcfg["iv_embed"]["n_components"] + 6
-    
+    resid_max = float(modelcfg["action"].get("resid_max", 1.0))
     model = PolicyMLP(
         input_dim=input_dim,
         hidden_sizes=tuple(modelcfg["policy"]["hidden_sizes"]),
         dropout=modelcfg["policy"].get("dropout", 0.0),
         layernorm=modelcfg["policy"].get("layernorm", True),
-        amax=modelcfg["action"]["amax"],
+        amax=resid_max,
     )
     
     ds = HedgingDataset(sim, episodes=modelcfg["training"]["episodes_per_epoch"],
