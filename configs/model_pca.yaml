@@ -1,0 +1,22 @@
+iv_embed:
+  type: pca
+  n_components: 6
+policy:
+  hidden_sizes: [256, 256]
+  dropout: 0.05
+  layernorm: true
+action:
+  amax: 5.0
+training:
+  alpha: 0.05
+  lambda_var: 0.1
+  lambda_tc: 0.0005
+  batch_paths: 16
+  steps_per_episode: 60
+  episodes_per_epoch: 64
+  epochs: 4
+  lr: 3e-4
+  val_episodes: 64
+option:
+  tenor_days: 63
+  moneyness_log: 0.0

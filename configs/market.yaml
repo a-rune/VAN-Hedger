@@ -1,0 +1,20 @@
+seed: 123
+annual_steps: 252
+dt: 0.003968253968253968
+spot:
+  mu: 0.03
+  s0: 4000.0
+  leverage_corr: -0.6
+regimes:
+  names: [calm, normal, crisis]
+  transition: [[0.97, 0.03, 0.00],
+               [0.02, 0.95, 0.03],
+               [0.00, 0.08, 0.92]]
+  level_vol: [0.04, 0.08, 0.20]
+  skew_vol:  [0.10, 0.18, 0.35]
+surface_grid:
+  m_grid: [-0.4, -0.2, -0.1, -0.05, 0.0, 0.05, 0.1, 0.2, 0.4]
+  tau_grid_days: [7, 21, 63, 126, 252]
+costs:
+  linear: 0.0
+  proportional_bps: 0.5
